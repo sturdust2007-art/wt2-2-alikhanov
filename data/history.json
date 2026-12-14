@@ -1,0 +1,39 @@
+[
+  {
+    "id": "6f1c2a4e-8b3d-4c5e-9a7f-2d1e0b3c4a5f",
+    "input": {
+      "sex": "male",
+      "age": 19,
+      "weight": 70,
+      "height": 178,
+      "activity": "moderate"
+    },
+    "result": {
+      "bmr": 1723,
+      "dailyNeed": 2670,
+      "lose": 2269,
+      "keep": 2670,
+      "gain": 2937
+    },
+    "createdAt": "2026-12-14T12:00:00.000Z",
+    "author": "Alizhan Alikhanov, 253757"
+  },
+  {
+    "id": "41de7f58-9925-4415-9e33-4c0b4e24a287",
+    "input": {
+      "sex": "male",
+      "age": 16,
+      "weight": 31,
+      "height": 103,
+      "activity": "sedentary"
+    },
+    "result": {
+      "bmr": 879,
+      "dailyNeed": 1055,
+      "lose": 896,
+      "keep": 1055,
+      "gain": 1160
+    },
+    "createdAt": "2026-12-14T16:46:14.227Z"
+  }
+]

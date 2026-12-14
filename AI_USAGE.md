@@ -1,0 +1,3 @@
+# AI Usage
+
+I used Google Gemini as a coding assistant while working on this assignment. It helped me understand how to collect request body chunks using streams, suggested a simple promise queue approach for safe concurrent writes in `storage.js`, and helped refine the responsive CSS rules and edge cases in validation. After getting those suggestions, I adapted the code to my variant, wrote the calculator logic, routing, and unit tests myself, and manually debugged and verified everything.
