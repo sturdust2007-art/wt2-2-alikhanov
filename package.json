@@ -1,0 +1,14 @@
+{
+  "name": "wt2-2-alikhanov",
+  "version": "1.0.0",
+  "description": "Daily calorie calculator",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "author": "Alizhan Alikhanov",
+  "license": "ISC",
+  "dependencies": {}
+}
