@@ -1,11 +1,9 @@
-# Assignment 1
+# WT2 Assignment 2
 
-Alizhan Alikhanov, 
+Alizhan Alikhanov, 253757
 Variant 2 - Recipe Book and Meal Planner
 
-This is a calorie calculator made with Node.js without Express. You fill the form, the server checks the data, calculates how many calories you need per day and saves the result to data/history.json.
-
-Formula: BMR = 10 * weight + 6.25 * height - 5 * age, +5 for male and -161 for female. Then BMR is multiplied by the activity level (1.2, 1.375, 1.55, 1.725 or 1.9). Lose weight is -15%, gain weight is +10%.
+This is a recipe book made with Express 5 and EJS. You can add, view, edit and delete recipes, search and sort them. The calorie calculator from Assignment 1 is also here. Recipes are saved in data/recipes.json.
 
 ## How to run
 
@@ -21,34 +19,54 @@ Then open http://localhost:3000
 
 PORT - port of the server, default is 3000
 
-## Endpoints
+## Pages
 
 | Method | Path | What it does |
 |---|---|---|
-| GET | / | form page |
-| GET | /style.css | styles |
-| POST | /calculate | calculates and shows the result (400 if data is wrong, 413 if body is bigger than 10 KB) |
-| GET | /api/calculate | same calculation but returns JSON (400 if data is wrong) |
-| GET | /api/history?limit=20 | history in JSON, newest first (limit 1-100) |
-| DELETE | /api/history | clears history, returns 204 |
+| GET | / | home page |
+| GET | /recipes | list with search, filter and sort |
+| GET | /recipes/new | empty form |
+| POST | /recipes | creates a recipe, 303 to its page (400 or 409 shows the form with errors) |
+| GET | /recipes/:id | one recipe |
+| GET | /recipes/:id/edit | form with the recipe data |
+| POST | /recipes/:id | updates a recipe, 303 to its page (400 or 409 shows the form with errors) |
+| POST | /recipes/:id/delete | deletes a recipe, 303 to the list |
+| GET | /calculator | calorie calculator |
 | GET | /about | my name, ID and variant |
 
-Unknown pages return 404, wrong method returns 405 with Allow header.
+List parameters: q (search in title and steps), cuisine, sort (title or cookTimeMin), order (asc or desc). Wrong values return 400.
+
+## API
+
+| Method | Path | What it does |
+|---|---|---|
+| GET | /api/recipes | list in JSON, same parameters as the page |
+| GET | /api/recipes/:id | one recipe in JSON |
+| GET | /api/calculate | calculator in JSON |
+
+Unknown pages and recipes return 404. For /api/ errors are in JSON.
+
+## Business rule
+
+Two recipes can't have the same title, uppercase and lowercase are the same. It is checked in services/recipes.service.js when a recipe is created or updated. If the title is taken, the server returns 409 and shows the message on the form.
 
 ## Screenshots
 
-Form:
-![form](screenshots/form.jpg)
+List with filters:
+![list](screenshots/list.jpg)
 
-Result:
-![result](screenshots/result.jpg)
+Form with errors:
+![form](screenshots/form-errors.jpg)
 
-Error 400:
-![error](screenshots/error-400.jpg)
+Recipe page:
+![details](screenshots/details.jpg)
 
-Postman:
-![postman](screenshots/postman-api-calculate.jpg)
+404:
+![404](screenshots/not-found.jpg)
+
+Script test, the title is shown as text and there is no alert:
+![script](screenshots/script-test.jpg)
 
 ## Decisions
 
-I made calculator.js a pure function so it is easy to test and I can use it again in A2. In validation I check the string first and only then use Number(), because Number("") gives 0. I put all routes in a Map, so 404 and 405 are checked in one place. Writing to history.json goes through a queue so two requests at the same time don't lose data.
+The code is divided into routes, controllers, services and models, so in A3 only the model should change for PostgreSQL. One validate function checks the form, the list parameters and the calculator, only the schema is different. The service does not know about status codes, it throws a Conflict error and the error handler turns it into 409. After a successful POST I use a 303 redirect, so refreshing the page does not create the recipe again.
