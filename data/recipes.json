@@ -1,0 +1,187 @@
+[
+  {
+    "id": "072436c6-a13b-4746-af84-1cb6bc9db034",
+    "title": "Beshbarmak by Alizhan Alikhanov",
+    "cuisine": "kazakh",
+    "cookTimeMin": 180,
+    "servings": 6,
+    "difficulty": "medium",
+    "steps": [
+      "Boil the beef with salt for about 2.5 hours",
+      "Make a dough from flour, egg and water and roll it thin",
+      "Cut the dough into squares and boil them in the broth",
+      "Put the meat on the dough and add onion"
+    ],
+    "createdAt": "2026-12-18T09:00:00.000Z",
+    "updatedAt": "2026-12-18T09:00:00.000Z"
+  },
+  {
+    "id": "01086e32-497c-4762-b6a9-55a98063839c",
+    "title": "Baursak",
+    "cuisine": "kazakh",
+    "cookTimeMin": 60,
+    "servings": 8,
+    "difficulty": "easy",
+    "steps": [
+      "Mix flour, milk, yeast, sugar and salt",
+      "Leave the dough for 40 minutes",
+      "Cut small pieces and fry them in hot oil"
+    ],
+    "createdAt": "2026-12-18T09:01:00.000Z",
+    "updatedAt": "2026-12-18T09:01:00.000Z"
+  },
+  {
+    "id": "80e323f9-3092-466e-bbe0-0010ca60f959",
+    "title": "Spaghetti Carbonara",
+    "cuisine": "italian",
+    "cookTimeMin": 25,
+    "servings": 2,
+    "difficulty": "medium",
+    "steps": [
+      "Boil the spaghetti in salted water",
+      "Fry the bacon",
+      "Mix eggs with grated cheese",
+      "Mix everything off the heat and add black pepper"
+    ],
+    "createdAt": "2026-12-18T09:02:00.000Z",
+    "updatedAt": "2026-12-18T09:02:00.000Z"
+  },
+  {
+    "id": "c5b48a10-f237-41a7-98db-442304bcaebe",
+    "title": "Margherita Pizza",
+    "cuisine": "italian",
+    "cookTimeMin": 40,
+    "servings": 2,
+    "difficulty": "easy",
+    "steps": [
+      "Roll out the dough",
+      "Spread tomato sauce and add mozzarella",
+      "Bake at 250 degrees for 10 minutes",
+      "Add fresh basil"
+    ],
+    "createdAt": "2026-12-18T09:03:00.000Z",
+    "updatedAt": "2026-12-18T09:03:00.000Z"
+  },
+  {
+    "id": "9699f4fe-ee27-4f8e-ab2f-19b5da9ef328",
+    "title": "Plov",
+    "cuisine": "asian",
+    "cookTimeMin": 90,
+    "servings": 6,
+    "difficulty": "medium",
+    "steps": [
+      "Fry the meat until golden",
+      "Add onion and carrot and fry for 10 minutes",
+      "Add rice and water and cook on low heat for 40 minutes"
+    ],
+    "createdAt": "2026-12-18T09:04:00.000Z",
+    "updatedAt": "2026-12-18T09:04:00.000Z"
+  },
+  {
+    "id": "5ab29413-055b-48a2-b868-2894d353c748",
+    "title": "Egg Fried Rice",
+    "cuisine": "asian",
+    "cookTimeMin": 15,
+    "servings": 2,
+    "difficulty": "easy",
+    "steps": [
+      "Fry two eggs and mix them",
+      "Add cooked rice and green onion",
+      "Add soy sauce and fry for 5 minutes"
+    ],
+    "createdAt": "2026-12-18T09:05:00.000Z",
+    "updatedAt": "2026-12-18T09:05:00.000Z"
+  },
+  {
+    "id": "821219f3-1886-4285-9ac3-c7ffb0a5295d",
+    "title": "Classic Burger",
+    "cuisine": "american",
+    "cookTimeMin": 30,
+    "servings": 4,
+    "difficulty": "easy",
+    "steps": [
+      "Make patties from ground beef",
+      "Fry the patties for 4 minutes on each side",
+      "Put the patty, cheese, tomato and lettuce in a bun"
+    ],
+    "createdAt": "2026-12-18T09:06:00.000Z",
+    "updatedAt": "2026-12-18T09:06:00.000Z"
+  },
+  {
+    "id": "d531e7b2-3c41-445b-9616-e2ca917adc94",
+    "title": "Pancakes",
+    "cuisine": "american",
+    "cookTimeMin": 20,
+    "servings": 4,
+    "difficulty": "easy",
+    "steps": [
+      "Mix flour, milk, eggs, sugar and baking powder",
+      "Fry on a medium heat for 2 minutes on each side",
+      "Serve with honey"
+    ],
+    "createdAt": "2026-12-18T09:07:00.000Z",
+    "updatedAt": "2026-12-18T09:07:00.000Z"
+  },
+  {
+    "id": "6f824a38-20ea-4a9b-be60-259e2d8580e9",
+    "title": "French Omelette",
+    "cuisine": "french",
+    "cookTimeMin": 10,
+    "servings": 1,
+    "difficulty": "easy",
+    "steps": [
+      "Beat three eggs with salt",
+      "Melt butter in a pan",
+      "Cook the eggs on low heat for 3 minutes and fold the omelette"
+    ],
+    "createdAt": "2026-12-18T09:08:00.000Z",
+    "updatedAt": "2026-12-18T09:08:00.000Z"
+  },
+  {
+    "id": "a5993bd8-cd8e-4991-8df9-683b312f7342",
+    "title": "Crepes",
+    "cuisine": "french",
+    "cookTimeMin": 30,
+    "servings": 4,
+    "difficulty": "easy",
+    "steps": [
+      "Mix flour, milk, eggs and salt",
+      "Pour a thin layer into a hot pan",
+      "Fry for 1 minute on each side",
+      "Serve with jam or chocolate"
+    ],
+    "createdAt": "2026-12-18T09:09:00.000Z",
+    "updatedAt": "2026-12-18T09:09:00.000Z"
+  },
+  {
+    "id": "b83b620e-7816-41f9-b41f-0dbb649596fb",
+    "title": "Borscht",
+    "cuisine": "other",
+    "cookTimeMin": 90,
+    "servings": 6,
+    "difficulty": "medium",
+    "steps": [
+      "Boil the beef for 1 hour",
+      "Fry beetroot, carrot and onion",
+      "Add potatoes, cabbage and the fried vegetables to the broth",
+      "Cook for 20 minutes and serve with sour cream"
+    ],
+    "createdAt": "2026-12-18T09:10:00.000Z",
+    "updatedAt": "2026-12-18T09:10:00.000Z"
+  },
+  {
+    "id": "276ecccc-48ec-443e-8ca0-d10cf3adee5a",
+    "title": "Greek Salad",
+    "cuisine": "other",
+    "cookTimeMin": 15,
+    "servings": 2,
+    "difficulty": "easy",
+    "steps": [
+      "Cut tomatoes, cucumber, pepper and onion",
+      "Add olives and feta cheese",
+      "Add olive oil and oregano"
+    ],
+    "createdAt": "2026-12-18T09:11:00.000Z",
+    "updatedAt": "2026-12-18T09:11:00.000Z"
+  }
+]
