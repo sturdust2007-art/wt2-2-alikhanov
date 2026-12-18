@@ -1,14 +1,15 @@
 <%- include('partials/header') %>
-<h1>What are we cooking today?</h1>
-<p>Choose a cuisine, find a recipe or add your own. The calculator shows how many calories you need per day.</p>
-<p>
+<div class="box">
+  <h1>What are we cooking today?</h1>
+  <p>Here you can find recipes, add your own and count how many calories you need per day.</p>
   <a class="button" href="/recipes">All recipes</a>
   <a class="button light" href="/recipes/new">Add a recipe</a>
   <a class="button light" href="/calculator">Calculator</a>
-</p>
-<div class="tablecloth">
+</div>
+<div class="box">
+  <h2>Choose a cuisine</h2>
   <% for (const cuisine of cuisines) { %>
-  <a class="plate" href="/recipes?cuisine=<%= cuisine %>"><%= cuisine %></a>
+  <a class="button light" href="/recipes?cuisine=<%= cuisine %>"><%= cuisine %></a>
   <% } %>
 </div>
 <%- include('partials/footer') %>

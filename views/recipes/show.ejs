@@ -2,21 +2,23 @@
 <% if (message) { %>
 <p class="message"><%= message %></p>
 <% } %>
-<h1><%= recipe.title %></h1>
-<p><%= recipe.cookTimeMin %> min, <%= recipe.cuisine %>, <%= recipe.difficulty %>, servings: <%= recipe.servings %></p>
-<h2>Steps</h2>
-<ol class="steps">
-  <% for (const step of recipe.steps) { %>
-  <li><span><%= step %></span></li>
-  <% } %>
-</ol>
-<p class="note">
-  Created: <%= new Date(recipe.createdAt).toLocaleDateString('en-GB') %>,
-  updated: <%= new Date(recipe.updatedAt).toLocaleDateString('en-GB') %>
-</p>
-<form method="POST" action="/recipes/<%= recipe.id %>/delete" onsubmit="return confirm('Delete this recipe?')">
-  <a class="button light" href="/recipes/<%= recipe.id %>/edit">Edit</a>
-  <button class="danger" type="submit">Delete</button>
-</form>
+<div class="box">
+  <h1><%= recipe.title %></h1>
+  <p><%= recipe.cuisine %>, <%= recipe.cookTimeMin %> min, servings: <%= recipe.servings %>, <%= recipe.difficulty %></p>
+  <h2>Steps</h2>
+  <ol>
+    <% for (const step of recipe.steps) { %>
+    <li><%= step %></li>
+    <% } %>
+  </ol>
+  <p class="info">
+    Created: <%= new Date(recipe.createdAt).toLocaleDateString('en-GB') %>,
+    updated: <%= new Date(recipe.updatedAt).toLocaleDateString('en-GB') %>
+  </p>
+  <form method="POST" action="/recipes/<%= recipe.id %>/delete" onsubmit="return confirm('Delete this recipe?')">
+    <a class="button light" href="/recipes/<%= recipe.id %>/edit">Edit</a>
+    <button class="delete" type="submit">Delete</button>
+  </form>
+</div>
 <p><a href="/recipes">Back to recipes</a></p>
 <%- include('../partials/footer') %>

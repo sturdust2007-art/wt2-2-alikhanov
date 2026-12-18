@@ -1,49 +1,53 @@
 <%- include('partials/header') %>
-<h1>How many calories do you need?</h1>
-<%- include('partials/errors') %>
-<form method="GET" action="/calculator">
-  <label for="gender">Gender</label>
-  <select id="gender" name="gender" required>
-    <option value="">choose...</option>
-    <option value="male" <%= values.gender === 'male' ? 'selected' : '' %>>Male</option>
-    <option value="female" <%= values.gender === 'female' ? 'selected' : '' %>>Female</option>
-  </select>
+<div class="box">
+  <h1>How many calories do you need?</h1>
+  <%- include('partials/errors') %>
+  <form method="GET" action="/calculator">
+    <label for="gender">Gender</label>
+    <select id="gender" name="gender" required>
+      <option value="">choose...</option>
+      <option value="male" <%= values.gender === 'male' ? 'selected' : '' %>>Male</option>
+      <option value="female" <%= values.gender === 'female' ? 'selected' : '' %>>Female</option>
+    </select>
 
-  <div class="row">
-    <div>
-      <label for="age">Age, years</label>
-      <input id="age" name="age" type="number" min="15" max="80" step="1" required value="<%= values.age %>">
+    <div class="row">
+      <div>
+        <label for="age">Age, years</label>
+        <input id="age" name="age" type="number" min="15" max="80" step="1" required value="<%= values.age %>">
+      </div>
+      <div>
+        <label for="weight">Weight, kg</label>
+        <input id="weight" name="weight" type="number" min="30" max="300" step="any" required value="<%= values.weight %>">
+      </div>
+      <div>
+        <label for="height">Height, cm</label>
+        <input id="height" name="height" type="number" min="100" max="250" step="any" required value="<%= values.height %>">
+      </div>
     </div>
-    <div>
-      <label for="weight">Weight, kg</label>
-      <input id="weight" name="weight" type="number" min="30" max="300" step="any" required value="<%= values.weight %>">
-    </div>
-    <div>
-      <label for="height">Height, cm</label>
-      <input id="height" name="height" type="number" min="100" max="250" step="any" required value="<%= values.height %>">
-    </div>
-  </div>
 
-  <label for="activity">Activity level</label>
-  <select id="activity" name="activity" required>
-    <option value="">choose...</option>
-    <option value="sedentary" <%= values.activity === 'sedentary' ? 'selected' : '' %>>Sedentary (x1.2)</option>
-    <option value="light" <%= values.activity === 'light' ? 'selected' : '' %>>Light, 1-3 days a week (x1.375)</option>
-    <option value="moderate" <%= values.activity === 'moderate' ? 'selected' : '' %>>Moderate, 3-5 days a week (x1.55)</option>
-    <option value="active" <%= values.activity === 'active' ? 'selected' : '' %>>Active, 6-7 days a week (x1.725)</option>
-    <option value="very_active" <%= values.activity === 'very_active' ? 'selected' : '' %>>Very active (x1.9)</option>
-  </select>
+    <label for="activity">Activity level</label>
+    <select id="activity" name="activity" required>
+      <option value="">choose...</option>
+      <option value="sedentary" <%= values.activity === 'sedentary' ? 'selected' : '' %>>Sedentary (x1.2)</option>
+      <option value="light" <%= values.activity === 'light' ? 'selected' : '' %>>Light, 1-3 days a week (x1.375)</option>
+      <option value="moderate" <%= values.activity === 'moderate' ? 'selected' : '' %>>Moderate, 3-5 days a week (x1.55)</option>
+      <option value="active" <%= values.activity === 'active' ? 'selected' : '' %>>Active, 6-7 days a week (x1.725)</option>
+      <option value="very_active" <%= values.activity === 'very_active' ? 'selected' : '' %>>Very active (x1.9)</option>
+    </select>
 
-  <button type="submit">Calculate</button>
-</form>
+    <button type="submit">Calculate</button>
+  </form>
+</div>
 
 <% if (result) { %>
-<h2><%= result.dailyNeed %> kcal per day</h2>
-<p>BMR (calories at rest): <%= result.bmr %> kcal</p>
-<div class="goals">
-  <div class="goal lose">Lose weight<b><%= result.lose %></b>kcal (-15%)</div>
-  <div class="goal keep">Keep weight<b><%= result.keep %></b>kcal</div>
-  <div class="goal gain">Gain weight<b><%= result.gain %></b>kcal (+10%)</div>
+<div class="box">
+  <h2><%= result.dailyNeed %> kcal per day</h2>
+  <p>BMR (calories at rest): <%= result.bmr %> kcal</p>
+  <div class="row">
+    <div class="goal lose">Lose weight<b><%= result.lose %></b>kcal (-15%)</div>
+    <div class="goal keep">Keep weight<b><%= result.keep %></b>kcal</div>
+    <div class="goal gain">Gain weight<b><%= result.gain %></b>kcal (+10%)</div>
+  </div>
 </div>
 <% } %>
 <%- include('partials/footer') %>

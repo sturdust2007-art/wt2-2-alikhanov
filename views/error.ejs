@@ -1,6 +1,8 @@
 <%- include('partials/header') %>
-<h1><%= status %></h1>
-<p><%= message %></p>
-<%- include('partials/errors') %>
-<p><a href="/recipes">Back to recipes</a></p>
+<div class="box">
+  <h1><%= status %></h1>
+  <p><%= message %></p>
+  <%- include('partials/errors') %>
+  <p><a href="/recipes">Back to recipes</a></p>
+</div>
 <%- include('partials/footer') %>
