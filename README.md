@@ -1,4 +1,4 @@
-# WT2 Assignment 2
+# Assignment 2
 
 Alizhan Alikhanov, 253757
 Variant 2 - Recipe Book and Meal Planner
