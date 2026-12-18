@@ -1,0 +1,46 @@
+<%- include('../partials/header') %>
+<h1><%= title %></h1>
+<%- include('../partials/errors') %>
+<form method="POST" action="<%= action %>">
+  <label for="title">Title</label>
+  <input id="title" name="title" minlength="3" maxlength="120" required value="<%= values.title %>">
+
+  <div class="row">
+    <div>
+      <label for="cuisine">Cuisine</label>
+      <select id="cuisine" name="cuisine" required>
+        <option value="">choose...</option>
+        <% for (const cuisine of cuisines) { %>
+        <option value="<%= cuisine %>" <%= values.cuisine === cuisine ? 'selected' : '' %>><%= cuisine %></option>
+        <% } %>
+      </select>
+    </div>
+    <div>
+      <label for="difficulty">Difficulty</label>
+      <select id="difficulty" name="difficulty" required>
+        <option value="">choose...</option>
+        <% for (const difficulty of difficulties) { %>
+        <option value="<%= difficulty %>" <%= values.difficulty === difficulty ? 'selected' : '' %>><%= difficulty %></option>
+        <% } %>
+      </select>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <label for="cookTimeMin">Cook time, minutes</label>
+      <input id="cookTimeMin" name="cookTimeMin" type="number" min="1" max="600" step="1" required value="<%= values.cookTimeMin %>">
+    </div>
+    <div>
+      <label for="servings">Servings</label>
+      <input id="servings" name="servings" type="number" min="1" max="50" step="1" required value="<%= values.servings %>">
+    </div>
+  </div>
+
+  <label for="steps">Steps, one per line</label>
+  <textarea id="steps" name="steps" rows="6" required><%= values.steps %></textarea>
+
+  <button type="submit">Save</button>
+  <a class="button light" href="/recipes">Cancel</a>
+</form>
+<%- include('../partials/footer') %>

@@ -1,0 +1,56 @@
+<%- include('../partials/header') %>
+<% if (message) { %>
+<p class="message"><%= message %></p>
+<% } %>
+<h1>Recipes</h1>
+<form class="filters" method="GET" action="/recipes">
+  <div class="row">
+    <div>
+      <label for="q">Search</label>
+      <input id="q" name="q" maxlength="100" value="<%= filters.q %>">
+    </div>
+    <div>
+      <label for="cuisine">Cuisine</label>
+      <select id="cuisine" name="cuisine">
+        <option value="">all</option>
+        <% for (const cuisine of cuisines) { %>
+        <option value="<%= cuisine %>" <%= filters.cuisine === cuisine ? 'selected' : '' %>><%= cuisine %></option>
+        <% } %>
+      </select>
+    </div>
+    <div>
+      <label for="sort">Sort by</label>
+      <select id="sort" name="sort">
+        <option value="">no sorting</option>
+        <option value="title" <%= filters.sort === 'title' ? 'selected' : '' %>>title</option>
+        <option value="cookTimeMin" <%= filters.sort === 'cookTimeMin' ? 'selected' : '' %>>cook time</option>
+      </select>
+    </div>
+    <div>
+      <label for="order">Order</label>
+      <select id="order" name="order">
+        <option value="asc">ascending</option>
+        <option value="desc" <%= filters.order === 'desc' ? 'selected' : '' %>>descending</option>
+      </select>
+    </div>
+  </div>
+  <button type="submit">Show</button>
+  <a class="button light" href="/recipes/new">Add a recipe</a>
+</form>
+
+<% if (recipes.length === 0) { %>
+<p>No recipes found.</p>
+<% } %>
+<ul class="menu">
+  <% for (const recipe of recipes) { %>
+  <li>
+    <div class="line">
+      <a class="name" href="/recipes/<%= recipe.id %>"><%= recipe.title %></a>
+      <span class="dots"></span>
+      <span class="time"><%= recipe.cookTimeMin %> min</span>
+    </div>
+    <div class="info"><%= recipe.cuisine %>, <%= recipe.difficulty %>, servings: <%= recipe.servings %></div>
+  </li>
+  <% } %>
+</ul>
+<%- include('../partials/footer') %>

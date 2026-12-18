@@ -1,0 +1,7 @@
+<% if (Object.keys(errors).length > 0) { %>
+<ul class="errors">
+  <% for (const text of Object.values(errors)) { %>
+  <li><%= text %></li>
+  <% } %>
+</ul>
+<% } %>
